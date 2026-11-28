@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mosaico">
@@ -18,7 +19,19 @@
 :root[data-theme=dark]{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#98989f;--line:#2c2c2e;--acc:#0a84ff;--note:#ffd60a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-.scr{display:none;min-height:100vh;padding:18px 18px 48px;max-width:520px;margin:0 auto}
+.scr{display:none;min-height:100vh;padding:max(18px,env(safe-area-inset-top)) 18px max(48px,env(safe-area-inset-bottom));max-width:520px;margin:0 auto}
+.scr.gal{padding:0 0 max(20px,env(safe-area-inset-bottom));max-width:none}
+.gh{position:sticky;top:0;z-index:2;padding:max(14px,env(safe-area-inset-top)) 16px 12px;background:linear-gradient(var(--bg) 70%,transparent);display:flex;justify-content:space-between;align-items:flex-end}
+.gh h2{margin:0;font-size:30px}
+.gh small{display:block;color:var(--mut);font-size:13px;font-weight:400;margin-top:2px}
+.pill{background:rgba(120,120,128,.24);border-radius:16px;padding:6px 14px;font-size:15px;font-weight:600}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.ggrid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--line);-webkit-touch-callout:none}
+.gm{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s ease;z-index:5;overflow:hidden}
+.gm.on{opacity:1;pointer-events:auto}
+.gm img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;font-size:15px}
+.tg input{width:24px;height:24px;flex:none;accent-color:var(--acc)}
 .scr.on{display:block}
 .top{display:flex;justify-content:space-between;align-items:center}
 .logo{width:56px;height:56px;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.18)}
@@ -32,19 +45,19 @@ h3{font-size:17px;margin:0 0 6px}
 .libh span+span{color:var(--mut);font-weight:400}
 .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .thumbs canvas{width:100%;aspect-ratio:1;border-radius:6px;background:var(--line);display:block;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--acc);color:#fff;font:600 17px/1 inherit;margin-top:18px;cursor:pointer;position:relative}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-family:inherit;font-weight:600;font-size:17px;line-height:1;margin-top:18px;cursor:pointer;position:relative}
 .btn.s{min-height:44px;font-size:16px;margin-top:10px}
 .btn.ghost{background:transparent;color:#ff3b30;border:1px solid var(--line)}
-.btn:focus-visible,.link:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn:focus-visible,.link:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .fine{color:var(--mut);font-size:13px;text-align:center;margin:14px 0 0}
 .msg{color:var(--mut);font-size:15px;min-height:1.4em}
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .nbar{display:flex;justify-content:space-between;align-items:center;min-height:44px}
-.link{background:none;border:0;color:var(--note);font:17px inherit;min-height:44px;padding:0 4px;cursor:pointer}
+.link{background:none;border:0;color:var(--note);font-family:inherit;font-size:17px;min-height:44px;padding:0 4px;cursor:pointer}
 .link.b{font-weight:600}
 #res .link,#set .link{color:var(--acc)}
 .ndate{color:var(--mut);font-size:13px;text-align:center;margin:0 0 4px;padding:12px 0;user-select:none;-webkit-user-select:none}
-textarea{width:100%;min-height:55vh;border:0;background:transparent;color:var(--ink);font:600 24px/1.3 inherit;resize:none;padding:0}
+textarea{width:100%;min-height:55vh;border:0;background:transparent;color:var(--ink);font-family:inherit;font-weight:600;font-size:24px;line-height:1.3;outline:none;resize:none;padding:0}
 textarea::placeholder{color:var(--mut);font-weight:400}
 .pc{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .flick{display:grid;grid-template-columns:repeat(3,64px);gap:3px;margin-bottom:26px}
@@ -66,8 +79,8 @@ textarea::placeholder{color:var(--mut);font-weight:400}
 .frow{display:grid;grid-template-columns:28px 52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .num{width:28px;height:28px;border-radius:14px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
 .frow img{width:52px;height:64px;object-fit:cover;border-radius:8px}
-.frow input{width:100%;font:16px inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
-.x{background:none;border:0;color:#ff3b30;font:15px inherit;min-height:44px;cursor:pointer}
+.frow input{width:100%;font-family:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.x{background:none;border:0;color:#ff3b30;font-family:inherit;font-size:15px;min-height:44px;cursor:pointer}
 .rg{display:block;margin:10px 0 4px;font-size:15px}
 .rg b{float:right;font-weight:600}
 .rg input{width:100%;height:44px;accent-color:var(--acc)}
@@ -96,7 +109,7 @@ ol li{margin-bottom:8px}
 </section>
 
 <section id="note" class="scr">
-  <div class="nbar"><button id="nBack" class="link">‹ Atrás</button><button id="nGo" class="link b">Crear</button></div>
+  <div class="nbar"><button id="nBack" class="link">‹ Notas</button><button id="nGo" class="link b">OK</button></div>
   <p class="ndate" id="ndate"></p>
   <textarea id="nText" placeholder="¿En qué famoso estás pensando?" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></textarea>
   <p id="nMsg" class="msg"></p>
@@ -105,6 +118,12 @@ ol li{margin-bottom:8px}
 <section id="proc" class="scr">
   <div class="pc"><div id="flick" class="flick"></div><p id="pTxt">Analizando tus fotos…</p><div class="bar"><i id="pBar"></i></div></div>
 </section>
+
+<section id="gal" class="scr gal">
+  <div class="gh"><h2>Biblioteca<small id="gCnt"></small></h2><span class="pill">Seleccionar</span></div>
+  <div id="ggrid" class="ggrid"></div>
+</section>
+<div id="gm" class="gm"><img id="gImg" alt=""></div>
 
 <section id="res" class="scr">
   <div class="nbar"><button id="rBack" class="link">‹ Inicio</button><button id="rSave" class="link b">Guardar</button></div>
@@ -130,6 +149,11 @@ ol li{margin-bottom:8px}
     <label class="btn s">Añadir famoso<input id="fIn" class="vh" type="file" accept="image/*" multiple></label>
   </div>
   <div class="card">
+    <h3>Actuación</h3>
+    <label class="tg"><span>Abrir directamente en la nota</span><input id="optNote" type="checkbox"></label>
+    <label class="tg"><span>Modo galería: tras pulsar OK sale una galería con tus fotos; toca dos veces para que se convierta en la cara</span><input id="optGal" type="checkbox"></label>
+  </div>
+  <div class="card">
     <h3>Resultado</h3>
     <label class="rg">Teselas por fila <b id="colsV"></b><input id="cols" type="range" min="25" max="70" step="1"></label>
     <label class="rg">Parecido con la cara <b id="likeV"></b><input id="like" type="range" min="0" max="100" step="5"></label>
@@ -137,10 +161,12 @@ ol li{margin-bottom:8px}
   <div class="card">
     <h3>Cómo hacer el truco</h3>
     <ol>
+      <li>Así no te pillan: añade la app a la pantalla de inicio desde Safari. Se abre a pantalla completa, directamente en una nota, y luego enseña una galería que parece tu carrete. Para volver aquí, toca «‹ Notas».</li>
+      <li>Rutina como en el vídeo: abres la app (sale la nota), escribes el famoso que te digan y pulsas OK. Sale la galería: desliza como si buscaras una foto y toca dos veces en cualquier foto. La galería se convierte en la cara. Tócala al final para poder guardarla.</li>
       <li>Antes: añade entre 100 y 300 fotos tuyas variadas (con colores claros y oscuros) y los famosos que quieras usar.</li>
-      <li>Método nota: pide un famoso, pulsa «Crear mosaico», escríbelo «para no olvidarlo» y pulsa «Crear». Si escribes solo un número del 1 al 9, se usa ese famoso.</li>
+      <li>Método nota: pide un famoso, pulsa «Crear mosaico», escríbelo «para no olvidarlo» y pulsa «OK». Si escribes solo un número del 1 al 9, se usa ese famoso.</li>
       <li>Método secreto: en la portada, mantén pulsada la miniatura número N. Aparece un punto al final de «Resultados increíbles». Pulsa «Crear mosaico» y va directo, sin pedir nombre. Toca el título para cancelar.</li>
-      <li>Modo «escribe y borra»: abre la nota, dale el móvil y pide que escriban el famoso y lo borren entero «para que no lo veas». Al recuperarlo, toca la fecha gris de arriba: durante 2 segundos muestra el nombre que escribieron. Haz como que lo adivinas y pulsa «Crear» con la nota vacía.</li>
+      <li>Modo «escribe y borra»: abre la nota, dale el móvil y pide que escriban el famoso y lo borren entero «para que no lo veas». Al recuperarlo, toca la fecha gris de arriba: durante 2 segundos muestra el nombre que escribieron. Haz como que lo adivinas y pulsa «OK» con la nota vacía.</li>
       <li>El mosaico empieza muy cerca, enseñando las fotos, y se aleja hasta mostrar la cara.</li>
     </ol>
   </div>
@@ -157,8 +183,8 @@ ol li{margin-bottom:8px}
 const $=s=>document.querySelector(s);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function ls(k,v){try{if(v===undefined)return localStorage.getItem('mz_'+k);localStorage.setItem('mz_'+k,v)}catch(e){return null}}
-const S={tiles:[],targets:[],sel:-1,cols:+(ls('cols')||45),like:ls('like')!=null?+ls('like'):60,url:null,cap:'',date:''};
-const T=64;
+const S={tiles:[],targets:[],sel:-1,cols:+(ls('cols')||45),like:ls('like')!=null?+ls('like'):60,url:null,cap:'',date:'',startNote:ls('note')!=='0',galMode:ls('gal')!=='0',job:null,lastTap:0,morphing:false,doneAt:0};
+const T=64,TS=160;
 let db=null,zoomed=false;
 
 function openDB(){return new Promise(res=>{try{const r=indexedDB.open('mosaico',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('tiles',{keyPath:'id',autoIncrement:true});d.createObjectStore('targets',{keyPath:'id',autoIncrement:true})};r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>res()}catch(e){res()}})}
@@ -176,10 +202,11 @@ async function decode(src){
 function quad(d){const o=new Array(12).fill(0),h=T/2,n=h*h;for(let y=0;y<T;y++)for(let x=0;x<T;x++){const q=(y<h?0:2)+(x<h?0:1),i=(y*T+x)*4;o[q*3]+=d[i];o[q*3+1]+=d[i+1];o[q*3+2]+=d[i+2]}return o.map(v=>v/n)}
 async function makeTile(file){
   const im=await decode(file),w=im.width,h=im.height,s=Math.min(w,h);
-  const c=document.createElement('canvas');c.width=c.height=T;const x=c.getContext('2d');
-  x.drawImage(im,(w-s)/2,(h-s)/2,s,s,0,0,T,T);if(im.close)im.close();
-  const col=quad(x.getImageData(0,0,T,T).data);
-  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));
+  const c=document.createElement('canvas');c.width=c.height=TS;const x=c.getContext('2d');
+  x.drawImage(im,(w-s)/2,(h-s)/2,s,s,0,0,TS,TS);if(im.close)im.close();
+  const q=document.createElement('canvas');q.width=q.height=T;const qx=q.getContext('2d');qx.drawImage(c,0,0,T,T);
+  const col=quad(qx.getImageData(0,0,T,T).data);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
   return {img:c,c:col,blob};
 }
 async function makeTarget(file){
@@ -189,10 +216,10 @@ async function makeTarget(file){
   return await new Promise(r=>c.toBlob(r,'image/jpeg',.9));
 }
 
-async function build(t){
+async function build(t,ar=1.25){
   const im=await decode(t.blob);
-  const cols=S.cols,rows=Math.round(cols*1.25),W=cols*2,H=rows*2;
-  const w=im.width,h=im.height;let cw=w,ch=w*1.25;if(ch>h){ch=h;cw=h/1.25}
+  const cols=S.cols,rows=Math.round(cols*ar),W=cols*2,H=rows*2;
+  const w=im.width,h=im.height;let cw=w,ch=w*ar;if(ch>h){ch=h;cw=h/ar}
   const sx=(w-cw)/2,sy=(h-ch)*.25;
   const sc=document.createElement('canvas');sc.width=W;sc.height=H;const sg=sc.getContext('2d');
   sg.drawImage(im,sx,sy,cw,ch,0,0,W,H);
@@ -247,6 +274,7 @@ function renderSet(){
     x.onclick=()=>{del('targets',t.id);URL.revokeObjectURL(t.url);S.targets.splice(i,1);S.sel=-1;dot();renderSet()};
     r.append(n,im,inp,x);L.append(r);
   });
+  $('#optNote').checked=S.startNote;$('#optGal').checked=S.galMode;
   $('#cols').value=S.cols;$('#colsV').textContent=S.cols;
   $('#like').value=S.like;$('#likeV').textContent=S.like+'%';
 }
@@ -266,10 +294,34 @@ function find(q){
 const fl=[];for(let i=0;i<9;i++){const c=document.createElement('canvas');c.width=c.height=T;fl.push(c);$('#flick').append(c)}
 function flick(){if(!S.tiles.length)return;fl.forEach(c=>drawTile(c,Math.random()*S.tiles.length|0))}
 
+function makeJob(t,ar){return (async()=>{await sleep(120);const c=await build(t,ar);return await new Promise(r=>c.toBlob(b=>r(URL.createObjectURL(b)),'image/jpeg',.92))})()}
+function start(t){if(S.galMode)openGal(t);else run(t)}
+function openGal(t){
+  const ar=Math.min(2.2,Math.max(1.25,innerHeight/innerWidth));
+  S.job=makeJob(t,ar);S.job.catch(()=>{});
+  const g=$('#ggrid');g.textContent='';
+  const order=[...S.tiles.keys()].sort(()=>Math.random()-.5),n=Math.max(90,Math.min(240,S.tiles.length));
+  for(let i=0;i<n;i++){const im=document.createElement('img');im.src=S.tiles[order[i%order.length]].url;im.alt='';im.decoding='async';g.append(im)}
+  $('#gCnt').textContent=S.tiles.length.toLocaleString('es-ES')+' elementos';
+  $('#gm').className='gm';S.morphing=false;S.lastTap=0;
+  show('gal');setTimeout(()=>window.scrollTo(0,document.documentElement.scrollHeight),50);
+}
+async function morph(){
+  let url;try{url=await S.job}catch(e){S.morphing=false;return}
+  const gm=$('#gm'),im=$('#gImg');
+  if(S.url)URL.revokeObjectURL(S.url);S.url=url;$('#sImg').src=url;
+  await new Promise(r=>{im.onload=r;im.onerror=r;im.src=url});
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  im.style.transition='none';im.style.transform=still?'scale(1)':`scale(${Math.max(4,S.cols/3)})`;
+  gm.classList.add('on');
+  await sleep(650);
+  if(!still){im.style.transition='transform 3.8s cubic-bezier(.6,0,.15,1)';im.style.transform='scale(1)'}
+  S.doneAt=Date.now()+3900;S.sel=-1;dot();
+}
 async function run(t){
   show('proc');$('#pBar').style.width='0';
   const iv=setInterval(flick,110);flick();
-  const job=(async()=>{await sleep(120);const c=await build(t);return await new Promise(r=>c.toBlob(b=>r(URL.createObjectURL(b)),'image/jpeg',.92))})();
+  const job=makeJob(t,1.25);
   const steps=[[`Analizando ${S.tiles.length} fotos…`,35],['Buscando coincidencias…',70],['Componiendo tu mosaico…',95]];
   for(const[s,p]of steps){$('#pTxt').textContent=s;$('#pBar').style.width=p+'%';await sleep(900)}
   let url;try{url=await job}catch(e){clearInterval(iv);$('#hMsg').textContent='No se pudo crear. Prueba con otra foto del famoso.';show('home');return}
@@ -290,11 +342,17 @@ $('#title').onclick=()=>{S.sel=-1;dot()};
 $('#go').onclick=()=>{
   if(S.tiles.length<10){$('#hMsg').textContent='Primero añade tus fotos en Ajustes (rueda de arriba).';return}
   $('#hMsg').textContent='Tus fotos no salen de este teléfono.';
-  if(S.sel>=0&&S.targets[S.sel]){run(S.targets[S.sel]);return}
+  if(S.sel>=0&&S.targets[S.sel]){start(S.targets[S.sel]);return}
+  openNote();
+};
+function openNote(){
   $('#nText').value='';$('#nMsg').textContent='';S.cap='';
   $('#ndate').textContent=S.date=new Date().toLocaleString('es-ES',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
   show('note');setTimeout(()=>$('#nText').focus(),150);
-};
+}
+$('#ggrid').addEventListener('click',()=>{const now=Date.now();if(now-S.lastTap<380&&!S.morphing){S.morphing=true;morph()}S.lastTap=now});
+$('#gm').onclick=()=>{if(!S.doneAt||Date.now()<S.doneAt)return;$('#gm').className='gm';S.doneAt=0;const im=$('#rImg');im.style.transition='none';im.style.transform='scale(1)';zoomed=false;im.src=S.url;show('res')};
+$('#rImg').addEventListener('load',e=>{$('#stage').style.aspectRatio=e.target.naturalWidth+'/'+e.target.naturalHeight});
 $('#nBack').onclick=()=>show('home');
 $('#nText').addEventListener('input',e=>{const v=e.target.value.trim();if(v&&!norm(S.cap).startsWith(norm(v)))S.cap=v});
 let peekT;
@@ -321,12 +379,13 @@ $('#nGo').onclick=async()=>{
   if(!q){$('#nMsg').textContent='Escribe un nombre.';return}
   $('#nText').blur();
   const t=find(q);
-  if(t){run(t);return}
-  busy=true;show('proc');$('#pBar').style.width='15%';$('#pTxt').textContent='Analizando tus fotos…';
+  if(t){start(t);return}
+  busy=true;$('#nGo').style.opacity='.4';
+  if(!S.galMode){show('proc');$('#pBar').style.width='15%';$('#pTxt').textContent='Analizando tus fotos…'}
   const iv=setInterval(flick,110);
   const w=await online(q);
-  clearInterval(iv);busy=false;
-  if(w){run(w);return}
+  clearInterval(iv);busy=false;$('#nGo').style.opacity='';
+  if(w){start(w);return}
   show('note');$('#nMsg').textContent='No lo encuentro. Revisa cómo está escrito o la conexión.';
 };
 $('#rBack').onclick=()=>{renderHome();show('home')};
@@ -344,7 +403,7 @@ $('#tIn').onchange=async e=>{
   const files=[...e.target.files];e.target.value='';let k=0;
   for(const f of files){
     if(S.tiles.length>=800){$('#tProg').textContent='Máximo 800 fotos.';break}
-    try{const t=await makeTile(f);const id=await add('tiles',{blob:t.blob,c:t.c});S.tiles.push({id,c:t.c,img:t.img})}catch(err){}
+    try{const t=await makeTile(f);const id=await add('tiles',{blob:t.blob,c:t.c});S.tiles.push({id,c:t.c,img:t.img,url:URL.createObjectURL(t.blob)})}catch(err){}
     k++;$('#tProg').textContent=`Procesando ${k} de ${files.length}…`;
   }
   if(S.tiles.length<800)$('#tProg').textContent='';
@@ -354,7 +413,7 @@ let clrArm=0;
 $('#tClr').onclick=async()=>{
   const b=$('#tClr');
   if(Date.now()-clrArm>3000){clrArm=Date.now();b.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{b.textContent='Borrar todas'},3000);return}
-  await clr('tiles');S.tiles=[];b.textContent='Borrar todas';clrArm=0;renderSet();renderHome();
+  await clr('tiles');S.tiles.forEach(t=>URL.revokeObjectURL(t.url));S.tiles=[];b.textContent='Borrar todas';clrArm=0;renderSet();renderHome();
 };
 $('#fIn').onchange=async e=>{
   const files=[...e.target.files];e.target.value='';
@@ -362,6 +421,8 @@ $('#fIn').onchange=async e=>{
   renderSet();
   const ins=$('#fList').querySelectorAll('input');if(ins.length)ins[ins.length-1].focus();
 };
+$('#optNote').onchange=e=>{S.startNote=e.target.checked;ls('note',S.startNote?'1':'0')};
+$('#optGal').onchange=e=>{S.galMode=e.target.checked;ls('gal',S.galMode?'1':'0')};
 $('#cols').oninput=e=>{S.cols=+e.target.value;$('#colsV').textContent=S.cols;ls('cols',S.cols)};
 $('#like').oninput=e=>{S.like=+e.target.value;$('#likeV').textContent=S.like+'%';ls('like',S.like)};
 
@@ -369,10 +430,11 @@ renderHome();
 (async()=>{
   await openDB();
   const ts=await all('tiles')||[];
-  for(const t of ts){try{S.tiles.push({id:t.id,c:t.c,img:await decode(t.blob)})}catch(e){}}
+  for(const t of ts){try{S.tiles.push({id:t.id,c:t.c,img:await decode(t.blob),url:URL.createObjectURL(t.blob)})}catch(e){}}
   const fs=await all('targets')||[];
   for(const f of fs)S.targets.push({id:f.id,blob:f.blob,name:f.name||'',url:URL.createObjectURL(f.blob)});
   renderHome();
+  if(S.startNote&&S.tiles.length>=10)openNote();
 })();
 }
 </script>
